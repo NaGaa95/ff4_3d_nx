@@ -25,6 +25,7 @@ extern int screen_height;
 // MainActivity's language order:
 //   0 ru  1 th  2 ja  3 en  4 fr  5 de  6 it  7 es  8 zh_CN  9 zh_TW  10 ko  11 pt
 #define LANG_EN 3
+#define LANG_KO 10
 
 typedef struct {
   int screen_width;

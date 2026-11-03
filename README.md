@@ -49,6 +49,10 @@ stored in `/switch/ff4_3d/`.
   `0` ru, `1` th, `2` ja, `3` en, `4` fr, `5` de, `6` it, `7` es, `8` zh_CN, `9` zh_TW,
   `10` ko, `11` pt. Defaults to English.
 
+Korean (`language 10`) uses the Switch's Korean shared font for Hangul text.
+The font also follows in-game language changes. Restart the game after editing
+`config.txt` manually.
+
 ### How to build
 
 You're going to need devkitA64 and the following devkitPro packages:

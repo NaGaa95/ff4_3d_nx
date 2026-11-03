@@ -14,6 +14,7 @@
 
 #include "gfx.h"
 #include "util.h"
+#include "config.h"
 
 // ---------------------------------------------------------------------------
 // loadTexture: PNG -> { w, h, ARGB pixels }
@@ -105,21 +106,43 @@ int *gfx_load_texture(const void *data, int len, int *out_count) {
 static FT_Library g_ft;
 static FT_Face g_face;
 static int g_font_ok = 0;
+static int g_requested_font_type = -1;
 
 void gfx_init(void) {
+  const PlSharedFontType type = config.language == LANG_KO
+      ? PlSharedFontType_KO : PlSharedFontType_Standard;
+  // Also remember failed requests so a missing font is not retried for every
+  // text draw. Changing language allows another request.
+  if (g_requested_font_type == (int)type)
+    return;
+  g_requested_font_type = (int)type;
+
   PlFontData font;
-  if (R_FAILED(plGetSharedFontByType(&font, PlSharedFontType_Standard))) {
+  if (R_FAILED(plGetSharedFontByType(&font, type))) {
     debugPrintf("gfx: plGetSharedFontByType failed\n");
     return;
   }
-  if (FT_Init_FreeType(&g_ft)) {
-    debugPrintf("gfx: FT_Init_FreeType failed\n");
-    return;
+  if (!g_ft) {
+    FT_Library library = NULL;
+    if (FT_Init_FreeType(&library)) {
+      debugPrintf("gfx: FT_Init_FreeType failed\n");
+      return;
+    }
+    g_ft = library;
   }
-  if (FT_New_Memory_Face(g_ft, font.address, font.size, 0, &g_face)) {
+  FT_Face face = NULL;
+  if (FT_New_Memory_Face(g_ft, font.address, font.size, 0, &face)) {
     debugPrintf("gfx: FT_New_Memory_Face failed\n");
+    if (!g_face) {
+      FT_Done_FreeType(g_ft);
+      g_ft = NULL;
+    }
     return;
   }
+  // Keep a working face if loading its replacement fails.
+  if (g_face)
+    FT_Done_Face(g_face);
+  g_face = face;
   g_font_ok = 1;
 }
 
@@ -149,6 +172,11 @@ int *gfx_draw_font(const char *text, int size, int width, int height, int *out_c
   int *out = calloc(npix + 1, sizeof(int));
   if (!out)
     return NULL;
+
+  // setLanguage can run after startup. Select the matching font before the
+  // first string in the new language is rasterized.
+  if (text)
+    gfx_init();
 
   if (!g_font_ok || !text) {
     out[0] = 0;

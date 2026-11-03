@@ -13,7 +13,9 @@
 #ifndef __GFX_H__
 #define __GFX_H__
 
-// must be called once after plInitialize(); loads the Switch shared font.
+// Call after plInitialize(); loads the shared font for the configured language.
+// Repeated calls with the same language/font type are harmless. Text draws also
+// refresh the font after a language change.
 void gfx_init(void);
 
 // decode a PNG blob into a freshly malloc'd int[] = {w, h, w*h ARGB pixels}.
