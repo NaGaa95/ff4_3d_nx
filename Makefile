@@ -18,7 +18,7 @@ endif
 TARGET		:=	ff4_3d_nx
 APP_TITLE	:=	FINAL FANTASY IV (3D REMAKE)
 APP_AUTHOR	:=	naga
-APP_VERSION	:=	1.0.4
+APP_VERSION	:=	1.0.5
 BUILD		:=	build
 SOURCES		:=	source
 DATA		:=	data
