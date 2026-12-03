@@ -6,7 +6,7 @@
 <h1 align=center>Final Fantasy IV 3D — Nintendo Switch port</h1>
 
 This is a wrapper/port of the Android version of *Final Fantasy IV 3D*
-(`com.square_enix.android_googleplay.FFIV_GP`, v2.0.5). It loads the original game
+(`com.square_enix.android_googleplay.FFIV_GP`, v2.0.6). It loads the original game
 binary, patches it and runs it: we natively run the original Android `.so` inside a
 minimal emulated Android environment.
 
@@ -14,7 +14,7 @@ minimal emulated Android environment.
 ### How to install
 
 You're going to need:
-* The **`.apk`** for version 2.0.5. The game data lives in `assets/main.obb`, the
+* The **`.apk`** for version 2.0.6. The game data lives in `assets/main.obb`, the
   engine code is `lib/arm64-v8a/libff4.so`, and the intro movie is
   `res/raw/opening.mp4`.
 
@@ -30,6 +30,10 @@ So `/switch/ff4_3d/` should contain: `libff4.so`, `main.obb`, `res/raw/opening.m
 
 `libff4proxy.so` and `libRMS.so` are not needed. The wrapper calls the real engine in
 `libff4.so` directly.
+
+**Nintendo Switch 2:** use `ff4_3d_nx2.nro` instead of `ff4_3d_nx.nro`, in the same folder with the
+same files, and start it from kaiHEN's Homebrew Menu (hold R while launching a game).
+It runs at 1080p in handheld mode and at the TV's resolution, up to 2160p, when docked.
 
 ### Notes
 
@@ -65,6 +69,10 @@ You're going to need devkitA64 and the following devkitPro packages:
 * `switch-ffmpeg`
 * `switch-dav1d`
 
+
+For the Switch 2 (`ff4_3d_nx2.nro`), build with `make SWITCH2=1`. It needs the ounce-devkit's libounce
+and libkaihen, and the Switch 2 Mesa SDK (`mesa-26.2.7-switch2-horizon-sdk`) in
+`portlibs/switch2` or given with `SWITCH2_MESA=<path>`.
 
 ### Credits
 
